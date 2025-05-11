@@ -78,7 +78,7 @@ const HeroSection = () => {
   return (
     <section ref={sectionRef} className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
       {/* Background elements */}
-      <div className="absolute inset-0 bg-[#0f172a] bg-cyber-grid bg-[length:30px_30px] opacity-10"></div>
+      <div className="absolute inset-0 bg-black bg-cyber-grid bg-[length:30px_30px] opacity-20"></div>
       <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-background to-transparent"></div>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyber-600/20 rounded-full blur-[100px]"></div>
       
@@ -88,14 +88,14 @@ const HeroSection = () => {
       <div ref={floatingEl3Ref} className="absolute top-[35%] left-[15%] w-16 h-16 bg-cyber-400/10 rounded-full border border-cyber-400/20 backdrop-blur-sm"></div>
       
       {/* Cyber grid lines */}
-      <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-cyber-500/20 to-transparent"></div>
-      <div className="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-cyber-500/20 to-transparent"></div>
+      <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-cyber-500/30 to-transparent"></div>
+      <div className="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-cyber-500/30 to-transparent"></div>
       
       <div className="container-custom relative z-10">
         <div className="max-w-3xl mx-auto text-center">
           <h1 ref={headingRef} className="text-white mb-6 leading-tight font-extrabold tracking-tighter">
             Secure Your Digital Future
-            <span className="block text-cyber-300 mt-2 text-5xl md:text-6xl lg:text-7xl">With Expert Protection</span>
+            <span className="block text-cyber-500 mt-2 text-5xl md:text-6xl lg:text-7xl">With Expert Protection</span>
           </h1>
           <p ref={descriptionRef} className="text-lg md:text-xl text-white/70 mb-8 max-w-2xl mx-auto">
             Comprehensive cybersecurity solutions tailored to protect your organization from evolving threats. Stay ahead of attackers with our advanced security services.
@@ -115,7 +115,7 @@ const HeroSection = () => {
               { icon: '⏱️', text: '24/7 Protection' },
               { icon: '🔍', text: '99.9% Threat Detection' }
             ].map((item, i) => (
-              <div key={i} className="bg-secondary/50 backdrop-blur-sm p-3 rounded-lg border border-muted/30 transition-all duration-300 hover:border-cyber-400/50 hover:bg-secondary/70">
+              <div key={i} className="bg-secondary/80 backdrop-blur-sm p-3 rounded-lg border border-muted/30 transition-all duration-300 hover:border-cyber-400/50 hover:bg-secondary/90">
                 <span className="text-xl block mb-1">{item.icon}</span>
                 <p className="text-sm font-medium text-white/80">{item.text}</p>
               </div>
@@ -124,7 +124,7 @@ const HeroSection = () => {
         </div>
         
         {/* Visual representation of security */}
-        <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-full max-w-5xl h-4 bg-cyber-800/50 rounded-full blur-xl"></div>
+        <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-full max-w-5xl h-4 bg-cyber-700/50 rounded-full blur-xl"></div>
       </div>
     </section>
   );

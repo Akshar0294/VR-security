@@ -64,16 +64,16 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				cyber: {
-					"50": "#e6f6fd",
-					"100": "#ccedfb",
-					"200": "#99dbf7",
-					"300": "#66c9f3",
-					"400": "#33b7ef",
-					"500": "#0fa0ce",
-					"600": "#0c80a5",
-					"700": "#09607c",
-					"800": "#064052",
-					"900": "#032029",
+					"50": "#ffe6e6",
+					"100": "#ffcccc",
+					"200": "#ff9999",
+					"300": "#ff6666",
+					"400": "#ff3333",
+					"500": "#ff0000",
+					"600": "#cc0000",
+					"700": "#990000",
+					"800": "#660000",
+					"900": "#330000",
 				}
 			},
 			borderRadius: {
@@ -134,7 +134,7 @@ export default {
 			},
 			backgroundImage: {
 				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-				'cyber-grid': 'linear-gradient(to right, #0f172a 1px, transparent 1px), linear-gradient(to bottom, #0f172a 1px, transparent 1px)',
+				'cyber-grid': 'linear-gradient(to right, #333 1px, transparent 1px), linear-gradient(to bottom, #333 1px, transparent 1px)',
 			},
 		}
 	},
