@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { cn } from '@/lib/utils';
 import { gsap } from 'gsap';
-
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -50,15 +49,14 @@ const Header = () => {
     <header 
       ref={headerRef}
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4", 
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-2", 
         isScrolled ? "bg-black/90 backdrop-blur-lg shadow-md" : "bg-transparent"
       )}
     >
       <div className="container-custom flex items-center justify-between">
         <a href="/" className="flex items-center gap-3 group" ref={logoRef}>
-          <div className="relative h-10 w-10 overflow-hidden transition-all duration-300 group-hover:scale-110">
-            <div className="absolute inset-0 bg-cyber-500 rounded-sm rotate-45 transform origin-bottom-left shadow-glow"></div>
-            <div className="absolute inset-0 border-2 border-cyber-200 rounded-sm"></div>
+          <div className="relative size-32 overflow-hidden transition-all duration-300 group-hover:scale-110">
+            <img src="/logo.svg" alt="Logo" className="h-full w-full object-cover" />
           </div>
           <span className="font-heading text-2xl md:text-3xl font-extrabold tracking-tight text-white">
             VR<span className="text-cyber-500">security</span>

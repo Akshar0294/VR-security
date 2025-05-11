@@ -101,7 +101,7 @@ const HeroSection = () => {
             Comprehensive cybersecurity solutions tailored to protect your organization from evolving threats. Stay ahead of attackers with our advanced security services.
           </p>
           <div ref={buttonsRef} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button className="btn-primary w-full sm:w-auto text-md px-8 font-medium">Get Protected Now</Button>
+            <Button className="btn-primary w-full sm:w-auto text-md px-8 font-medium">Get Enrolled Now</Button>
             <Button variant="outline" className="btn-secondary w-full sm:w-auto group">
               <Play size={18} className="mr-2 transition-transform duration-300 group-hover:translate-x-1" />
               <span>Watch Demo</span>
