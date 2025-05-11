@@ -8,8 +8,9 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const logoRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
   const navItemsRef = useRef<(HTMLAnchorElement | null)[]>([]);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,7 +81,6 @@ const Header = () => {
           ))}
           <Button 
             className="btn-primary font-medium text-md" 
-            ref={el => navItemsRef.current[3] = el as HTMLAnchorElement}
           >
             Get Started
           </Button>
@@ -90,6 +90,7 @@ const Header = () => {
         <button 
           className="md:hidden flex h-11 w-11 items-center justify-center rounded-md border border-cyber-700" 
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          ref={buttonRef}
         >
           <svg 
             xmlns="http://www.w3.org/2000/svg" 
