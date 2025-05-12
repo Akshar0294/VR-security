@@ -1,3 +1,7 @@
+*{
+  scroll-behavior: smooth !important;
+}
+
 
 #root {
   width: 100%;
@@ -7,6 +11,7 @@
 /* Initial page fade in */
 body {
   opacity: 0; /* Will be animated by GSAP */
+
 }
 
 /* Cyber elements styling */

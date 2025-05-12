@@ -10,11 +10,10 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
             <a href="/" className="flex items-center gap-2 mb-4">
-              <div className="relative h-8 w-8 overflow-hidden">
-                <div className="absolute inset-0 bg-cyber-500 rounded-sm rotate-45 transform origin-bottom-left"></div>
-                <div className="absolute inset-0 border-2 border-cyber-200 rounded-sm"></div>
+              <div className="relative overflow-hidden">
+                <img src='/logo.svg' className='size-16'/>
               </div>
-              <span className="font-heading text-xl font-bold text-white">SecureHaven</span>
+              <span className="font-heading text-xl font-bold text-white">VRsecurity</span>
             </a>
             <p className="text-sm text-white/70 max-w-md">
               Protecting your digital assets with advanced cybersecurity solutions. 
@@ -59,7 +58,7 @@ const Footer = () => {
         
         <div className="mt-10 pt-6 border-t border-muted/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <p className="text-sm text-white/50">
-            &copy; {currentYear} SecureHaven. All rights reserved.
+            &copy; {currentYear} VRsecurity. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-sm text-white/50 hover:text-cyber-300">Privacy Policy</a>

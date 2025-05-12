@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
-import { Slider } from "@/components/ui/slider";
 import {
   Carousel,
   CarouselContent,
@@ -28,9 +27,9 @@ interface Review {
 const reviews: Review[] = [
   {
     id: 1,
-    name: "Emma Rodriguez",
-    role: "Network Security Engineer",
-    avatar: "/placeholder.svg",
+    name: "Vivek Desai",
+    role: "Cybersecurity Analyst, InlighnTech",
+    avatar: "/avatar1.svg",
     content:
       "The Certified Ethical Hacker course completely transformed my approach to network security. The hands-on labs provided real-world scenarios that I now face daily in my job.",
     rating: 5,
@@ -38,9 +37,9 @@ const reviews: Review[] = [
   },
   {
     id: 2,
-    name: "David Chen",
-    role: "Security Operations Analyst",
-    avatar: "/placeholder.svg",
+    name: "Yash Thakur",
+    role: "SOC L2 Consultant",
+    avatar: "/avatar2.svg",
     content:
       "VRsecurity's SIEM Mastery course gave me practical skills that immediately improved our threat detection capabilities. The instructors' industry experience made all the difference.",
     rating: 4.5,
@@ -48,9 +47,9 @@ const reviews: Review[] = [
   },
   {
     id: 3,
-    name: "Sophia Williams",
+    name: "Priya Patel",
     role: "Cybersecurity Consultant",
-    avatar: "/placeholder.svg",
+    avatar: "/avatar3.svg",
     content:
       "Having tried multiple platforms, VRsecurity stands out with their immersive learning approach. The Penetration Testing course prepared me for real-world challenges far better than any textbook.",
     rating: 5,
@@ -58,9 +57,9 @@ const reviews: Review[] = [
   },
   {
     id: 4,
-    name: "Marcus Johnson",
-    role: "IT Security Specialist",
-    avatar: "/placeholder.svg",
+    name: "Krish Patel",
+    role: "Cyber Security Analyst, InlighnTech",
+    avatar: "/avatar4.svg",
     content:
       "The incident response training helped me develop a structured approach to security breaches. I've implemented several protocols from the course at my company.",
     rating: 4.5,
@@ -69,10 +68,10 @@ const reviews: Review[] = [
   {
     id: 5,
     name: "Aisha Patel",
-    role: "Cloud Security Engineer",
-    avatar: "/placeholder.svg",
+    role: "Ethical Hacker",
+    avatar: "/avatar5.svg",
     content:
-      "The Cloud Security Architecture certification was incredibly comprehensive. It covered AWS, Azure, and GCP security models in depth, which has been invaluable in my multi-cloud environment.",
+      "VRsecurity's Web Application Security course equipped me with the skills needed to protect web applications from cyber threats. The hands-on labs were invaluable.",
     rating: 5,
     course: "Cloud Security Architecture",
   },
@@ -159,12 +158,11 @@ const StudentReviewsSection = () => {
           </p>
         </div>
 
-        {/* Review stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
           {[
             { value: "4.9", label: "Average Rating" },
             { value: "93%", label: "Career Advancement" },
-            { value: "7K+", label: "Certified Students" },
+            { value: "50+", label: "Certified Students" },
             { value: "96%", label: "Completion Rate" },
           ].map((stat, i) => (
             <div

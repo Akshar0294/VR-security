@@ -50,16 +50,16 @@ const Header = () => {
       ref={headerRef}
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-2", 
-        isScrolled ? "bg-black/90 backdrop-blur-lg shadow-md" : "bg-transparent"
+        isScrolled ? "bg-black/30 backdrop-blur-lg shadow-md" : "bg-transparent"
       )}
     >
       <div className="container-custom flex items-center justify-between">
-        <a href="/" className="flex items-center gap-3 group" ref={logoRef}>
-          <div className="relative size-32 overflow-hidden transition-all duration-300 group-hover:scale-110">
+        <a href="/" className="flex items-center group" ref={logoRef}>
+          <div className="relative size-28 overflow-hidden translate-y-1 translate-x-4 transition-all duration-300 group-hover:scale-110">
             <img src="/logo.svg" alt="Logo" className="h-full w-full object-cover" />
           </div>
-          <span className="font-heading text-2xl md:text-3xl font-extrabold tracking-tight text-white">
-            VR<span className="text-cyber-500">security</span>
+          <span className="font-heading text-2xl md:text-3xl font-extrabold text-white">
+            <span className="text-cyber-500">VRsecurity</span>
           </span>
         </a>
         

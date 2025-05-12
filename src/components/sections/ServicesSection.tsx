@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from "react";
-import { Shield, Code, Server, FileSearch } from "lucide-react";
+import React, { useEffect, useRef, useState, useId } from "react";
+import { Shield, Code, Server, FileSearch, X } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -9,14 +9,18 @@ import {
 } from "@/components/ui/card";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion, AnimatePresence } from "motion/react";
+import { useOutsideClick } from "@/hooks/useOutsideClick";
+import { Button } from "../ui/button";
+import { getCalApi } from "@calcom/embed-react";
 
-// Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
 const servicesData = [
   {
     icon: Shield,
     title: "Cyber Security",
+
     description:
       "Comprehensive protection against digital threats with advanced monitoring, vulnerability assessments, and incident response.",
     features: [
@@ -27,6 +31,7 @@ const servicesData = [
     ],
     color: "from-cyber-400/20 to-cyber-600/20",
     borderColor: "cyber-500/30",
+    calLink: "cybersecurity",
   },
   {
     icon: Code,
@@ -41,6 +46,7 @@ const servicesData = [
     ],
     color: "from-blue-400/20 to-blue-600/20",
     borderColor: "blue-500/30",
+    calLink: "ethical-hacking",
   },
   {
     icon: Server,
@@ -55,6 +61,7 @@ const servicesData = [
     ],
     color: "from-purple-400/20 to-purple-600/20",
     borderColor: "purple-500/30",
+    calLink: "soc-security-operation-center",
   },
   {
     icon: FileSearch,
@@ -69,6 +76,7 @@ const servicesData = [
     ],
     color: "from-emerald-400/20 to-emerald-600/20",
     borderColor: "emerald-500/30",
+    calLink: "digital-forensics",
   },
 ];
 
@@ -78,7 +86,16 @@ const ServicesSection = () => {
   const descRef = useRef<HTMLParagraphElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-
+  const [active, setActive] = useState<(typeof servicesData)[number] | null>(
+    null
+  );
+  const id = useId();
+  useEffect(() => {
+    (async function () {
+      const cal = await getCalApi({ namespace: active?.calLink  });
+      cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
+    })();
+  }, [active?.calLink]);
   useEffect(() => {
     // Animate section title and description
     gsap.from(titleRef.current, {
@@ -118,11 +135,13 @@ const ServicesSection = () => {
     });
   }, []);
 
+  useOutsideClick(cardsRef, () => setActive(null));
+
   return (
     <section
       id="services"
       ref={sectionRef}
-      className="section bg-secondary relative overflow-hidden"
+      className="section bg-secondary relative scroll-m-24 md:h-screen"
     >
       {/* Background elements */}
       <div className="absolute inset-0 bg-cyber-grid bg-[length:20px_20px] opacity-5"></div>
@@ -132,31 +151,125 @@ const ServicesSection = () => {
       <div className="absolute -bottom-32 -left-20 w-72 h-72 bg-gradient-to-tr from-blue-600/10 to-transparent rounded-full blur-3xl"></div>
 
       <div className="container-custom relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center mb-16">
           <h2
             ref={titleRef}
-            className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4"
+            className="text-4xl max-w-2xl mx-auto md:text-5xl font-extrabold tracking-tight text-white mb-4"
           >
-            <span className="bg-gradient-to-b from-red-800 to-red-400 text-transparent bg-clip-text">COMPREHENSIVE SOLUTIONS</span> TAILORED TO YOUR NEEDS
+            Explore our{" "}
+            <span className="bg-gradient-to-b from-red-800 to-red-400 text-transparent bg-clip-text">
+              COMPREHENSIVE IT SOLUTIONS
+            </span>{" "}
           </h2>
           <p ref={descRef} className="text-white/70 text-lg">
-            Comprehensive protection for your organization with our specialized
-            security services tailored to modern threats.
+            We are a pioneering e-learning platform dedicated to enhancing
+            security training through immersive virtual reality experiences. Our
+            mission is to empower businesses with innovative VR solutions that
+            foster a safer digital environment while providing engaging and
+            effective learning opportunities for employees
           </p>
+          <span ref={descRef} className="text-red-500">
+            [click on the cards to reveal more details]
+          </span>
         </div>
+
+        <AnimatePresence>
+          {active && (
+            <div className="fixed inset-0 grid place-items-center z-[100]">
+              <motion.div
+                layoutId={`card-${active.title}-${id}`}
+                ref={cardsRef}
+                className={`w-full p-6 max-w-4xl h-full md:h-fit md:max-h-[90%] backdrop-blur-xl flex flex-col sm:rounded-3xl overflow-hidden bg-gradient-to-br ${active.color} border border-${active.borderColor}`}
+              >
+                <motion.div
+                  layoutId={`icon-${active.title}-${id}`}
+                  className="flex justify-center items-center p-4 rounded-xl bg-cyber-500/10 w-fit mb-4 text-cyber-400 border border-cyber-500/20"
+                >
+                  <active.icon size={64} className="text-cyber-400" />
+                </motion.div>
+                <X
+                  className={`absolute right-6 bg-gray-200 text-black cursor-pointer rounded-full w-8 h-8 p-1`}
+                  onClick={() => setActive(null)}
+                />
+
+                <div>
+                  <div className="flex justify-between items-start">
+                    <div className="">
+                      <motion.h3
+                        layoutId={`title-${active.title}-${id}`}
+                        className="font-bold text-neutral-200"
+                      >
+                        {active.title}
+                      </motion.h3>
+                      <motion.p
+                        layoutId={`description-${active.description}-${id}`}
+                        className="text-neutral-400"
+                      >
+                        {active.description}
+                      </motion.p>
+                    </div>
+                  </div>
+                  <div className="pt-4 relative p-4">
+                    <motion.div
+                      layout
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="text-neutral-600 text-xs md:text-sm lg:text-base h-40 md:h-fit pb-10 flex flex-col items-start gap-4 overflow-auto dark:text-neutral-400"
+                    >
+                      <ul className="space-y-3">
+                        {active.features.map((feature, i) => (
+                          <li key={i} className="flex items-start">
+                            <div className="h-5 w-5 flex-shrink-0 rounded-full bg-cyber-500/20 flex items-center justify-center mr-2 text-cyber-400">
+                              <svg
+                                className="h-3 w-3"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M5 13l4 4L19 7"
+                                />
+                              </svg>
+                            </div>
+                            <span className="text-sm font-medium text-white/90">
+                              {feature}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  </div>
+                  <Button
+                    data-cal-namespace={`${active.calLink}`}
+                    data-cal-link={`vrsecurity/${active.calLink}`}
+                    data-cal-config='{"layout":"month_view"}'
+                  >
+                    Click me
+                  </Button>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
 
         <div
           ref={cardsRef}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {servicesData.map((service, index) => (
-            <div
+            <motion.div
               key={index}
               ref={(el) => (cardRefs.current[index] = el)}
               className="grid-item-hover"
+              layoutId={`card-${service.title}-${id}`}
+              onClick={() => setActive(service)}
             >
               <Card
-                className={`bg-gradient-to-br ${service.color} border border-${service.borderColor} backdrop-blur-sm h-full relative overflow-hidden`}
+                className={`bg-gradient-to-br ${service.color} border cursor-pointer border-${service.borderColor} backdrop-blur-sm h-full relative overflow-hidden`}
               >
                 {/* Decorative corner */}
                 <div className="absolute top-0 right-0 w-16 h-16 -translate-y-1/2 translate-x-1/2 bg-gradient-to-br from-cyber-400/30 to-transparent rounded-full blur-xl"></div>
@@ -202,7 +315,7 @@ const ServicesSection = () => {
                 {/* Card highlight border effect */}
                 <div className="absolute inset-0 border border-cyber-500/20 rounded-lg pointer-events-none"></div>
               </Card>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

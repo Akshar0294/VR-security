@@ -32,9 +32,9 @@ const ContactSection = () => {
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-1">Our Headquarters</h3>
                   <p className="text-white/70 text-sm">
-                    123 Security Ave<br />
-                    Cyber City, CS 12345<br />
-                    United States
+                    E-705,<br />
+                    Ganesh Glory 11,Jagatpur Road<br />
+                    Ahmedabad - 382481
                   </p>
                 </div>
               </div>
@@ -48,9 +48,9 @@ const ContactSection = () => {
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-1">Contact Information</h3>
                   <p className="text-white/70 text-sm">
-                    Email: info@securehaven.com<br />
-                    Phone: +1 (555) 123-4567<br />
-                    Hours: Mon-Fri, 9am-5pm EST
+                    Email: info@vrsecurity.in<br />
+                    Phone: +91 (931) 347-1845<br />
+                    Hours: Mon-Fri, 10am-4pm IST
                   </p>
                 </div>
               </div>
