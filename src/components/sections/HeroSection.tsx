@@ -127,7 +127,7 @@ const HeroSection = () => {
       <div className="absolute right-0 top-0 h-full w-1 bg-gradient-to-b from-transparent via-cyber-500/30 to-transparent"></div>
 
       <div className=" relative h-full flex flex-col py-32 md:py-0 text-center md:text-left md:flex-row w-full justify-between items-center z-10">
-        <div className="">
+        <div className="mb-16">
           <h1
             ref={headingRef}
             className="text-white mb-4 leading-tight text-xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter"
@@ -151,26 +151,6 @@ const HeroSection = () => {
                 Get Enrolled Now
               </Button>
             </a>
-          </div>
-
-          <div
-            ref={badgesRef}
-            className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8"
-          >
-            {[
-              { icon: "🔒", text: "ISO 27001 Certified" },
-              { icon: "🛡️", text: "NIST Compliant" },
-              { icon: "⏱️", text: "24/7 Protection" },
-              { icon: "🔍", text: "99.9% Threat Detection" },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="bg-secondary/80 backdrop-blur-sm p-3 rounded-lg border border-muted/30 transition-all duration-300 hover:border-cyber-400/50 hover:bg-secondary/90"
-              >
-                <span className="text-xl block mb-1">{item.icon}</span>
-                <p className="text-sm font-medium text-white/80">{item.text}</p>
-              </div>
-            ))}
           </div>
         </div>
         <div

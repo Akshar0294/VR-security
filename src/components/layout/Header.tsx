@@ -76,11 +76,7 @@ const Header = () => {
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-500 transition-all duration-300 group-hover:w-full"></span>
             </a>
           ))}
-          <Button 
-            className="btn-primary font-medium text-md"
-          >
-            Get Started
-          </Button>
+         
         </nav>
         
         {/* Mobile menu button */}
@@ -125,7 +121,6 @@ const Header = () => {
                 {item}
               </a>
             ))}
-            <Button className="btn-primary w-full font-medium">Get Started</Button>
           </div>
         </div>
       </div>

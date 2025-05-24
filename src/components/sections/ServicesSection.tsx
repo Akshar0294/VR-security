@@ -141,7 +141,7 @@ const ServicesSection = () => {
     <section
       id="services"
       ref={sectionRef}
-      className="section bg-secondary relative scroll-m-24 md:h-screen"
+      className="section bg-secondary relative scroll-m-24 md:h-max"
     >
       {/* Background elements */}
       <div className="absolute inset-0 bg-cyber-grid bg-[length:20px_20px] opacity-5"></div>
@@ -179,7 +179,7 @@ const ServicesSection = () => {
               <motion.div
                 layoutId={`card-${active.title}-${id}`}
                 ref={cardsRef}
-                className={`w-full p-6 max-w-4xl h-full md:h-fit md:max-h-[90%] backdrop-blur-xl flex flex-col sm:rounded-3xl overflow-hidden bg-gradient-to-br ${active.color} border border-${active.borderColor}`}
+                className={`w-full p-6 max-w-fit h-screen md:h-fit md:max-h-[90%] backdrop-blur-xl flex flex-col sm:rounded-3xl overflow-hidden bg-gradient-to-br ${active.color} border border-${active.borderColor}`}
               >
                 <motion.div
                   layoutId={`icon-${active.title}-${id}`}
