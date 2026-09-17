@@ -65,14 +65,19 @@ const Header = () => {
         
         {/* Desktop menu */}
         <nav className="hidden md:flex items-center gap-8">
-          {["Services", "About", "Contact"].map((item, i) => (
+          {[
+            { label: "Services", href: "/#services" },
+            { label: "About", href: "/#about" },
+            { label: "Contact", href: "/#contact" },
+            { label: "Verify", href: "/verify" },
+          ].map((item, i) => (
             <a 
               key={i}
-              href={`#${item.toLowerCase()}`} 
+              href={item.href} 
               className="text-md font-medium text-white/90 hover:text-cyber-500 transition-colors relative group"
               ref={el => navItemsRef.current[i] = el}
             >
-              {item}
+              {item.label}
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-500 transition-all duration-300 group-hover:w-full"></span>
             </a>
           ))}
@@ -111,14 +116,19 @@ const Header = () => {
           )}
         >
           <div className="container-custom py-4 flex flex-col gap-4">
-            {["Services", "About", "Contact"].map((item, i) => (
+            {[
+              { label: "Services", href: "/#services" },
+              { label: "About", href: "/#about" },
+              { label: "Contact", href: "/#contact" },
+              { label: "Verify", href: "/verify" },
+            ].map((item, i) => (
               <a 
                 key={i}
-                href={`#${item.toLowerCase()}`}
+                href={item.href}
                 className="text-md font-medium text-white/90 hover:text-cyber-500 transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                {item}
+                {item.label}
               </a>
             ))}
           </div>

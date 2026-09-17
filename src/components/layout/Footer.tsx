@@ -48,10 +48,11 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4 text-white">Company</h3>
             <ul className="space-y-3 text-sm">
-              <li><a href="#" className="text-white/70 hover:text-cyber-300">About Us</a></li>
+              <li><a href="/#about" className="text-white/70 hover:text-cyber-300">About Us</a></li>
+              <li><a href="/verify" className="text-white/70 hover:text-cyber-300">Verify</a></li>
               <li><a href="#" className="text-white/70 hover:text-cyber-300">Careers</a></li>
               <li><a href="#" className="text-white/70 hover:text-cyber-300">Blog</a></li>
-              <li><a href="#" className="text-white/70 hover:text-cyber-300">Contact</a></li>
+              <li><a href="/#contact" className="text-white/70 hover:text-cyber-300">Contact</a></li>
             </ul>
           </div>
         </div>
