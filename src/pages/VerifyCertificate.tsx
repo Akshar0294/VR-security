@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ShieldCheck, AlertCircle, CheckCircle2, FileText, ExternalLink, Download } from "lucide-react";
+import { PdfCertificateViewer } from "@/components/ui/PdfCertificateViewer";
 
 // Exact 5 valid certificate IDs mapping to public/CERT/
 const CERTIFICATES: Record<string, string> = {
@@ -162,7 +163,7 @@ const VerifyCertificate: React.FC = () => {
                 </div>
               </div>
 
-              {/* Embedded PDF Viewer */}
+              {/* PDF Certificate Canvas Preview (Mobile & Desktop Compatible) */}
               <div className="bg-secondary/70 backdrop-blur-md rounded-xl p-3 sm:p-5 border border-muted/40 shadow-glow">
                 <div className="flex items-center justify-between gap-2 text-white/70 text-sm mb-3 px-1">
                   <div className="flex items-center gap-2">
@@ -172,31 +173,7 @@ const VerifyCertificate: React.FC = () => {
                   <span className="text-xs text-white/50">Official VRSecurity Document</span>
                 </div>
                 
-                <div className="w-full h-[520px] sm:h-[650px] md:h-[800px] lg:h-[900px] rounded-lg overflow-hidden border border-muted/60 bg-black/80 relative">
-                  <object
-                    data={`${pdfUrl}#toolbar=0&view=FitH`}
-                    type="application/pdf"
-                    className="w-full h-full"
-                  >
-                    <iframe
-                      src={`${pdfUrl}#toolbar=0&view=FitH`}
-                      title={`Certificate for ${verifiedId}`}
-                      className="w-full h-full border-0"
-                    >
-                      <div className="flex flex-col items-center justify-center h-full p-6 text-center text-white/80">
-                        <p className="mb-4">Your browser does not support inline PDF viewing.</p>
-                        <a
-                          href={pdfUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary"
-                        >
-                          View Certificate PDF
-                        </a>
-                      </div>
-                    </iframe>
-                  </object>
-                </div>
+                <PdfCertificateViewer pdfUrl={pdfUrl} verifiedId={verifiedId} />
               </div>
             </div>
           )}

@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -9,12 +10,12 @@ const Footer = () => {
       <div className="container-custom">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
-            <a href="/" className="flex items-center gap-2 mb-4">
+            <Link to="/" className="flex items-center gap-2 mb-4">
               <div className="relative overflow-hidden">
                 <img src='/logo.svg' className='size-16'/>
               </div>
               <span className="font-heading text-xl font-bold text-white">VRsecurity</span>
-            </a>
+            </Link>
             <p className="text-sm text-white/70 max-w-md">
               Protecting your digital assets with advanced cybersecurity solutions. 
               Our team of experts is dedicated to keeping your organization safe from threats.
@@ -49,7 +50,7 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-4 text-white">Company</h3>
             <ul className="space-y-3 text-sm">
               <li><a href="/#about" className="text-white/70 hover:text-cyber-300">About Us</a></li>
-              <li><a href="/verify" className="text-white/70 hover:text-cyber-300">Verify</a></li>
+              <li><Link to="/verify" className="text-white/70 hover:text-cyber-300">Verify</Link></li>
               <li><a href="#" className="text-white/70 hover:text-cyber-300">Careers</a></li>
               <li><a href="#" className="text-white/70 hover:text-cyber-300">Blog</a></li>
               <li><a href="/#contact" className="text-white/70 hover:text-cyber-300">Contact</a></li>

@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { cn } from '@/lib/utils';
 import { gsap } from 'gsap';
@@ -9,6 +10,7 @@ const Header = () => {
   const headerRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
   const navItemsRef = useRef<(HTMLAnchorElement | null)[]>([]);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,32 +56,50 @@ const Header = () => {
       )}
     >
       <div className="container-custom flex items-center justify-between">
-        <a href="/" className="flex items-center group" ref={logoRef}>
+        <Link to="/" className="flex items-center group" ref={logoRef}>
           <div className="relative size-28 overflow-hidden translate-y-1 translate-x-4 transition-all duration-300 group-hover:scale-110">
             <img src="/logo.svg" alt="Logo" className="h-full w-full object-cover" />
           </div>
           <span className="font-heading text-2xl md:text-3xl font-extrabold text-white">
             <span className="text-cyber-500">VRsecurity</span>
           </span>
-        </a>
+        </Link>
         
         {/* Desktop menu */}
         <nav className="hidden md:flex items-center gap-8">
           {[
-            { label: "Services", href: "/#services" },
-            { label: "About", href: "/#about" },
-            { label: "Contact", href: "/#contact" },
-            { label: "Verify", href: "/verify" },
+            { label: "Services", href: "/#services", isSpa: false },
+            { label: "About", href: "/#about", isSpa: false },
+            { label: "Contact", href: "/#contact", isSpa: false },
+            { label: "Verify", href: "/verify", isSpa: true },
           ].map((item, i) => (
-            <a 
-              key={i}
-              href={item.href} 
-              className="text-md font-medium text-white/90 hover:text-cyber-500 transition-colors relative group"
-              ref={el => navItemsRef.current[i] = el}
-            >
-              {item.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-500 transition-all duration-300 group-hover:w-full"></span>
-            </a>
+            item.isSpa ? (
+              <Link
+                key={i}
+                to={item.href}
+                className={cn(
+                  "text-md font-medium text-white/90 hover:text-cyber-500 transition-colors relative group",
+                  location.pathname === item.href && "text-cyber-500"
+                )}
+                ref={el => navItemsRef.current[i] = el}
+              >
+                {item.label}
+                <span className={cn(
+                  "absolute -bottom-1 left-0 h-0.5 bg-cyber-500 transition-all duration-300",
+                  location.pathname === item.href ? "w-full" : "w-0 group-hover:w-full"
+                )}></span>
+              </Link>
+            ) : (
+              <a 
+                key={i}
+                href={item.href} 
+                className="text-md font-medium text-white/90 hover:text-cyber-500 transition-colors relative group"
+                ref={el => navItemsRef.current[i] = el}
+              >
+                {item.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyber-500 transition-all duration-300 group-hover:w-full"></span>
+              </a>
+            )
           ))}
          
         </nav>
@@ -117,19 +137,30 @@ const Header = () => {
         >
           <div className="container-custom py-4 flex flex-col gap-4">
             {[
-              { label: "Services", href: "/#services" },
-              { label: "About", href: "/#about" },
-              { label: "Contact", href: "/#contact" },
-              { label: "Verify", href: "/verify" },
+              { label: "Services", href: "/#services", isSpa: false },
+              { label: "About", href: "/#about", isSpa: false },
+              { label: "Contact", href: "/#contact", isSpa: false },
+              { label: "Verify", href: "/verify", isSpa: true },
             ].map((item, i) => (
-              <a 
-                key={i}
-                href={item.href}
-                className="text-md font-medium text-white/90 hover:text-cyber-500 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item.label}
-              </a>
+              item.isSpa ? (
+                <Link 
+                  key={i}
+                  to={item.href}
+                  className="text-md font-medium text-white/90 hover:text-cyber-500 transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a 
+                  key={i}
+                  href={item.href}
+                  className="text-md font-medium text-white/90 hover:text-cyber-500 transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              )
             ))}
           </div>
         </div>
