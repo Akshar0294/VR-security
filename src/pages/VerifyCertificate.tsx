@@ -4,22 +4,39 @@ import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ShieldCheck, AlertCircle, CheckCircle2, FileText, ExternalLink, Download } from "lucide-react";
-import { PdfCertificateViewer } from "@/components/ui/PdfCertificateViewer";
+import { PdfCertificateViewer, normalizePdfUrl, triggerPdfDownload } from "@/components/ui/PdfCertificateViewer";
 
-// Exact 5 valid certificate IDs mapping to public/CERT/
-const CERTIFICATES: Record<string, string> = {
-  "ID-VRS-007": "/CERT/ID-VRS-007.pdf",
-  "ID-VRS-008": "/CERT/ID-VRS-008.pdf",
-  "ID-VRS-009": "/CERT/ID-VRS-009.pdf",
-  "ID-VRS-010": "/CERT/ID-VRS-010.pdf",
-  "ID-VRS-012": "/CERT/ID-VRS-012.pdf",
+type CertificateType = "course" | "internship";
+
+// Hardcoded certificate IDs grouped by certificate type, mapping to public/CERT/
+const CERTIFICATES: Record<CertificateType, Record<string, string>> = {
+  course: {
+    "ID-VRS-007": "/CERT/ID-VRS-007.pdf",
+    "ID-VRS-008": "/CERT/ID-VRS-008.pdf",
+    "ID-VRS-009": "/CERT/ID-VRS-009.pdf",
+    "ID-VRS-010": "/CERT/ID-VRS-010.pdf",
+    "ID-VRS-012": "/CERT/ID-VRS-012.pdf",
+  },
+  internship: {
+    "VRS-INT-01": "/INT_CERT/VRS-INT-01.pdf",
+  },
 };
 
 const VerifyCertificate: React.FC = () => {
+  const [certificateType, setCertificateType] = useState<CertificateType>("course");
   const [rollNumber, setRollNumber] = useState<string>("");
   const [status, setStatus] = useState<"idle" | "empty" | "not_found" | "verified">("idle");
   const [verifiedId, setVerifiedId] = useState<string>("");
   const [pdfUrl, setPdfUrl] = useState<string>("");
+
+  const handleTypeChange = (value: CertificateType) => {
+    if (value === certificateType) return;
+    setCertificateType(value);
+    setRollNumber("");
+    setStatus("idle");
+    setVerifiedId("");
+    setPdfUrl("");
+  };
 
   const handleVerify = (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,10 +49,11 @@ const VerifyCertificate: React.FC = () => {
       return;
     }
 
-    if (CERTIFICATES[normalizedInput]) {
+    const records = CERTIFICATES[certificateType];
+    if (Object.prototype.hasOwnProperty.call(records, normalizedInput)) {
       setStatus("verified");
       setVerifiedId(normalizedInput);
-      setPdfUrl(CERTIFICATES[normalizedInput]);
+      setPdfUrl(normalizePdfUrl(records[normalizedInput]));
     } else {
       setStatus("not_found");
       setVerifiedId("");
@@ -69,32 +87,70 @@ const VerifyCertificate: React.FC = () => {
 
           {/* Verification Form Card */}
           <div className="max-w-2xl mx-auto bg-secondary/80 backdrop-blur-md rounded-xl p-6 sm:p-8 border border-muted/50 shadow-glow mb-10">
-            <form onSubmit={handleVerify} className="space-y-4">
-              <div>
+            <form onSubmit={handleVerify} className="space-y-5">
+              {/* Segmented Toggle: Course | Internship */}
+              <div
+                role="tablist"
+                aria-label="Certificate Type"
+                className="grid grid-cols-2 p-1 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={certificateType === "course"}
+                  onClick={() => handleTypeChange("course")}
+                  className={`rounded-md py-2 px-4 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyber-500 ${
+                    certificateType === "course"
+                      ? "bg-cyber-500 text-white shadow-sm"
+                      : "bg-transparent text-[#9ca3af] hover:text-white hover:bg-white/5"
+                  }`}
+                >
+                  Course
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={certificateType === "internship"}
+                  onClick={() => handleTypeChange("internship")}
+                  className={`rounded-md py-2 px-4 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyber-500 ${
+                    certificateType === "internship"
+                      ? "bg-cyber-500 text-white shadow-sm"
+                      : "bg-transparent text-[#9ca3af] hover:text-white hover:bg-white/5"
+                  }`}
+                >
+                  Internship
+                </button>
+              </div>
+
+              <div className="space-y-2">
                 <label
                   htmlFor="rollNumber"
-                  className="block text-sm font-medium text-white/90 mb-2"
+                  className="block text-sm font-medium text-white/90"
                 >
-                  Roll Number
+                  {certificateType === "course" ? "Roll Number" : "Internship ID"}
                 </label>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Input
                     id="rollNumber"
                     name="rollNumber"
                     type="text"
-                    placeholder="e.g. ID-VRS-XXX"
+                    placeholder={
+                      certificateType === "course"
+                        ? "e.g. ID-VRS-XXX"
+                        : "e.g. VRS-INT-XX"
+                    }
                     value={rollNumber}
                     onChange={(e) => {
                       setRollNumber(e.target.value);
                       if (status !== "idle") setStatus("idle");
                     }}
-                    className="bg-muted border-muted/60 text-white placeholder:text-white/40 h-12 text-base focus:border-cyber-500 focus:ring-cyber-500"
+                    className="bg-[#262626] border border-[#333333] text-white placeholder:text-white/40 h-12 rounded-md text-base md:text-base focus:border-cyber-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cyber-500 focus-visible:ring-offset-0"
                     autoComplete="off"
                     spellCheck={false}
                   />
                   <Button
                     type="submit"
-                    className="btn-primary h-12 px-8 text-base font-semibold whitespace-nowrap shadow-md"
+                    className="btn-primary h-12 rounded-md px-8 text-base font-semibold whitespace-nowrap shadow-md"
                   >
                     Verify
                   </Button>
@@ -105,7 +161,11 @@ const VerifyCertificate: React.FC = () => {
               {status === "empty" && (
                 <div className="flex items-center gap-2 text-cyber-400 bg-cyber-950/40 border border-cyber-800/60 rounded-lg p-3 text-sm animate-fade-in">
                   <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                  <span>Please enter a roll number.</span>
+                  <span>
+                    {certificateType === "course"
+                      ? "Please enter a roll number."
+                      : "Please enter an internship ID."}
+                  </span>
                 </div>
               )}
 
@@ -151,14 +211,14 @@ const VerifyCertificate: React.FC = () => {
                       <ExternalLink className="w-4 h-4" />
                       <span>Open in New Tab</span>
                     </a>
-                    <a
-                      href={pdfUrl}
-                      download={`${verifiedId}.pdf`}
+                    <button
+                      type="button"
+                      onClick={() => triggerPdfDownload(pdfUrl, `${verifiedId}.pdf`)}
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-cyber-500/20 hover:bg-cyber-500/30 text-cyber-400 text-sm font-medium border border-cyber-500/30 transition-colors"
                     >
                       <Download className="w-4 h-4" />
                       <span>Download</span>
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>
