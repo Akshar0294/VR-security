@@ -1,6 +1,6 @@
 import Busboy from "busboy";
 import type { VercelRequest } from "@vercel/node";
-import { MAX_PDF_BYTES } from "./supabase";
+import { MAX_PDF_BYTES } from "./supabase.js";
 
 export interface ParsedMultipart {
   fields: Record<string, string>;

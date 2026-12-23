@@ -1,12 +1,12 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { requireAdminSession } from "../../_lib/auth";
+import { requireAdminSession } from "../../_lib/auth.js";
 import {
   isValidCertificateType,
   normalizeAdminSuffix,
   validatePdfBuffer,
-} from "../../_lib/certificates";
-import { parseMultipartForm } from "../../_lib/multipart";
-import { CERT_BUCKET, ensureCertBucket, getSupabaseAdmin } from "../../_lib/supabase";
+} from "../../_lib/certificates.js";
+import { parseMultipartForm } from "../../_lib/multipart.js";
+import { CERT_BUCKET, ensureCertBucket, getSupabaseAdmin } from "../../_lib/supabase.js";
 
 export const config = {
   api: {

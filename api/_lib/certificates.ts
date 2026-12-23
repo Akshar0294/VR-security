@@ -1,4 +1,4 @@
-import { MAX_PDF_BYTES } from "./supabase";
+import { MAX_PDF_BYTES } from "./supabase.js";
 
 export type CertificateType = "course" | "internship";
 

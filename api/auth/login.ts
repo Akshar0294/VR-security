@@ -6,8 +6,8 @@ import {
   recordFailedLogin,
   setSessionCookie,
   verifyPassword,
-} from "../_lib/auth";
-import { ensureInitialAdminSeeded, getSupabaseAdmin } from "../_lib/supabase";
+} from "../_lib/auth.js";
+import { ensureInitialAdminSeeded, getSupabaseAdmin } from "../_lib/supabase.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
@@ -38,10 +38,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const supabase = getSupabaseAdmin();
+    const escapedUsername = username.replace(/[%_\\]/g, "\\$&");
     const { data: admin, error } = await supabase
       .from("admin_users")
       .select("id, username, password_hash, updated_at")
-      .eq("username", username)
+      .ilike("username", escapedUsername)
       .maybeSingle();
 
     if (error || !admin || !verifyPassword(password, admin.password_hash)) {

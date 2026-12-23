@@ -1,5 +1,5 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
-import { hashPassword } from "./auth";
+import { hashPassword } from "./auth.js";
 
 export const CERT_BUCKET = "vrsecurity-certs";
 export const MAX_PDF_BYTES = 10 * 1024 * 1024; // 10 MB

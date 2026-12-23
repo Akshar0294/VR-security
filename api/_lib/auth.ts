@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { getRequiredEnv, getSupabaseAdmin } from "./supabase";
+import { getRequiredEnv, getSupabaseAdmin } from "./supabase.js";
 
 export const SESSION_COOKIE_NAME = "vrs_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
@@ -13,11 +13,11 @@ export function hashPassword(password: string): string {
 }
 
 export function verifyPassword(password: string, storedHash: string): boolean {
-  const parts = storedHash.split("$");
+  const parts = storedHash.trim().split("$");
   if (parts.length !== 3 || parts[0] !== "scrypt") return false;
   const [, salt, hexHash] = parts;
-  const derived = crypto.scryptSync(password, salt, 64);
-  const expected = Buffer.from(hexHash, "hex");
+  const derived = crypto.scryptSync(password, salt.trim(), 64);
+  const expected = Buffer.from(hexHash.trim(), "hex");
   if (derived.length !== expected.length) return false;
   return crypto.timingSafeEqual(derived, expected);
 }

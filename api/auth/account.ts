@@ -4,8 +4,8 @@ import {
   hashPassword,
   requireAdminSession,
   verifyPassword,
-} from "../_lib/auth";
-import { getSupabaseAdmin } from "../_lib/supabase";
+} from "../_lib/auth.js";
+import { getSupabaseAdmin } from "../_lib/supabase.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "PATCH") {
