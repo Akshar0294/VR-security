@@ -3,30 +3,18 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ShieldCheck, AlertCircle, CheckCircle2, FileText, ExternalLink, Download } from "lucide-react";
-import { PdfCertificateViewer, normalizePdfUrl, triggerPdfDownload } from "@/components/ui/PdfCertificateViewer";
+import { ShieldCheck, AlertCircle, CheckCircle2, ExternalLink, Download, Loader2 } from "lucide-react";
+import { PdfCertificateViewer, triggerPdfDownload } from "@/components/ui/PdfCertificateViewer";
 
 type CertificateType = "course" | "internship";
-
-// Hardcoded certificate IDs grouped by certificate type, mapping to public/CERT/
-const CERTIFICATES: Record<CertificateType, Record<string, string>> = {
-  course: {
-    "ID-VRS-007": "/CERT/ID-VRS-007.pdf",
-    "ID-VRS-008": "/CERT/ID-VRS-008.pdf",
-    "ID-VRS-009": "/CERT/ID-VRS-009.pdf",
-    "ID-VRS-010": "/CERT/ID-VRS-010.pdf",
-    "ID-VRS-012": "/CERT/ID-VRS-012.pdf",
-  },
-  internship: {
-    "VRS-INT-01": "/INT_CERT/VRS-INT-01.pdf",
-  },
-};
 
 const VerifyCertificate: React.FC = () => {
   const [certificateType, setCertificateType] = useState<CertificateType>("course");
   const [rollNumber, setRollNumber] = useState<string>("");
-  const [status, setStatus] = useState<"idle" | "empty" | "not_found" | "verified">("idle");
+  const [status, setStatus] = useState<"idle" | "empty" | "not_found" | "error" | "verified">("idle");
+  const [verifying, setVerifying] = useState<boolean>(false);
   const [verifiedId, setVerifiedId] = useState<string>("");
+  const [holderName, setHolderName] = useState<string>("");
   const [pdfUrl, setPdfUrl] = useState<string>("");
 
   const handleTypeChange = (value: CertificateType) => {
@@ -35,29 +23,63 @@ const VerifyCertificate: React.FC = () => {
     setRollNumber("");
     setStatus("idle");
     setVerifiedId("");
+    setHolderName("");
     setPdfUrl("");
   };
 
-  const handleVerify = (e: React.FormEvent) => {
+  const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();
     const normalizedInput = rollNumber.trim();
 
     if (!normalizedInput) {
       setStatus("empty");
       setVerifiedId("");
+      setHolderName("");
       setPdfUrl("");
       return;
     }
 
-    const records = CERTIFICATES[certificateType];
-    if (Object.prototype.hasOwnProperty.call(records, normalizedInput)) {
+    setVerifying(true);
+    setStatus("idle");
+
+    try {
+      const params = new URLSearchParams({
+        type: certificateType,
+        code: normalizedInput,
+      });
+      const res = await fetch(`/api/certificates/verify?${params.toString()}`);
+
+      if (res.status === 404) {
+        setStatus("not_found");
+        setVerifiedId("");
+        setHolderName("");
+        setPdfUrl("");
+        return;
+      }
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.found || !data.certificate) {
+        setStatus(res.status >= 500 ? "error" : "not_found");
+        setVerifiedId("");
+        setHolderName("");
+        setPdfUrl("");
+        return;
+      }
+
       setStatus("verified");
-      setVerifiedId(normalizedInput);
-      setPdfUrl(normalizePdfUrl(records[normalizedInput]));
-    } else {
-      setStatus("not_found");
+      setVerifiedId(data.certificate.full_code);
+      setHolderName(data.certificate.holder_name || "");
+      setPdfUrl(
+        data.certificate.file_url ||
+          `/api/certificates/file/${certificateType}/${encodeURIComponent(data.certificate.full_code)}`
+      );
+    } catch {
+      setStatus("error");
       setVerifiedId("");
+      setHolderName("");
       setPdfUrl("");
+    } finally {
+      setVerifying(false);
     }
   };
 
@@ -85,8 +107,10 @@ const VerifyCertificate: React.FC = () => {
             </p>
           </div>
 
-          {/* Verification Form Card */}
-          <div className="max-w-2xl mx-auto bg-secondary/80 backdrop-blur-md rounded-xl p-6 sm:p-8 border border-muted/50 shadow-glow mb-10">
+          {/* Form & Result Column */}
+          <div className="max-w-4xl mx-auto space-y-6">
+            {/* Verification Form Card */}
+            <div className="bg-secondary/80 backdrop-blur-md rounded-xl p-6 sm:p-8 border border-[#262626]">
             <form onSubmit={handleVerify} className="space-y-5">
               {/* Segmented Toggle: Course | Internship */}
               <div
@@ -150,9 +174,17 @@ const VerifyCertificate: React.FC = () => {
                   />
                   <Button
                     type="submit"
+                    disabled={verifying}
                     className="btn-primary h-12 rounded-md px-8 text-base font-semibold whitespace-nowrap shadow-md"
                   >
-                    Verify
+                    {verifying ? (
+                      <span className="inline-flex items-center gap-2">
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Verifying...
+                      </span>
+                    ) : (
+                      "Verify"
+                    )}
                   </Button>
                 </div>
               </div>
@@ -175,68 +207,77 @@ const VerifyCertificate: React.FC = () => {
                   <span>Certificate not found.</span>
                 </div>
               )}
+
+              {status === "error" && (
+                <div className="flex items-center gap-2 text-cyber-400 bg-cyber-950/40 border border-cyber-800/60 rounded-lg p-3 text-sm animate-fade-in">
+                  <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                  <span>Unable to reach verification service. Please try again.</span>
+                </div>
+              )}
             </form>
           </div>
 
-          {/* Verification Result Area */}
+          {/* Unified Verification Result Panel */}
           {status === "verified" && pdfUrl && (
-            <div className="space-y-6 animate-fade-in max-w-5xl mx-auto">
-              {/* Success Banner */}
-              <div className="bg-secondary/90 backdrop-blur-md rounded-xl p-6 border border-cyber-500/40 shadow-glow">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-cyber-500/20 border border-cyber-500/40 flex items-center justify-center text-cyber-500">
-                      <CheckCircle2 className="w-7 h-7" />
-                    </div>
-                    <div>
-                      <h2 className="text-xl font-bold text-white mb-0.5">
-                        Certificate Verified
+            <div className="animate-fade-in bg-[#111111]/95 backdrop-blur-md rounded-xl border border-[#262626] overflow-hidden">
+              {/* Merged Panel Header */}
+              <div className="p-4 sm:p-6 border-b border-[#222222] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-11 h-11 rounded-full bg-cyber-500/15 border border-cyber-500/35 flex items-center justify-center text-cyber-500 shrink-0">
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <h2 className="text-lg sm:text-xl font-bold text-white truncate">
+                        {holderName || "Certificate Verified"}
                       </h2>
-                      <p className="text-white/80 text-sm">
-                        Roll Number:{" "}
-                        <span className="font-mono font-semibold text-cyber-400">
-                          {verifiedId}
-                        </span>
-                      </p>
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize border ${
+                          certificateType === "course"
+                            ? "bg-cyber-500/15 text-cyber-400 border-cyber-500/30"
+                            : "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                        }`}
+                      >
+                        {certificateType}
+                      </span>
                     </div>
+                    <p className="text-white/65 text-xs sm:text-sm">
+                      Verified ID:{" "}
+                      <span className="font-mono font-semibold text-cyber-400">
+                        {verifiedId}
+                      </span>
+                    </p>
                   </div>
+                </div>
 
-                  <div className="flex items-center gap-3">
-                    <a
-                      href={pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-muted hover:bg-muted/80 text-white text-sm font-medium border border-muted/50 transition-colors"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      <span>Open in New Tab</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => triggerPdfDownload(pdfUrl, `${verifiedId}.pdf`)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-cyber-500/20 hover:bg-cyber-500/30 text-cyber-400 text-sm font-medium border border-cyber-500/30 transition-colors"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Download</span>
-                    </button>
-                  </div>
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <a
+                    href={pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#1a1a1a] hover:bg-[#242424] text-white text-xs sm:text-sm font-medium border border-[#2a2a2a] transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>Open PDF</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => triggerPdfDownload(`${pdfUrl}?download=1`, `${verifiedId}.pdf`)}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-cyber-500 hover:bg-cyber-600 text-white text-xs sm:text-sm font-medium transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download PDF</span>
+                  </button>
                 </div>
               </div>
 
-              {/* PDF Certificate Canvas Preview (Mobile & Desktop Compatible) */}
-              <div className="bg-secondary/70 backdrop-blur-md rounded-xl p-3 sm:p-5 border border-muted/40 shadow-glow">
-                <div className="flex items-center justify-between gap-2 text-white/70 text-sm mb-3 px-1">
-                  <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-cyber-500" />
-                    <span className="font-medium text-white/90">Certificate Preview</span>
-                  </div>
-                  <span className="text-xs text-white/50">Official VRSecurity Document</span>
-                </div>
-                
-                <PdfCertificateViewer pdfUrl={pdfUrl} verifiedId={verifiedId} />
+              {/* Embedded PDF Preview */}
+              <div className="p-3 sm:p-5 bg-[#0a0a0a]">
+                <PdfCertificateViewer pdfUrl={pdfUrl} verifiedId={verifiedId} hideControlsBar />
               </div>
             </div>
           )}
+          </div>
         </div>
       </main>
 

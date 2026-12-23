@@ -4,6 +4,7 @@ import { Loader2, AlertCircle, ExternalLink, Download } from "lucide-react";
 interface PdfCertificateViewerProps {
   pdfUrl: string;
   verifiedId: string;
+  hideControlsBar?: boolean;
 }
 
 export const normalizePdfUrl = (rawPath: string): string => {
@@ -47,6 +48,7 @@ export const triggerPdfDownload = async (url: string, filename: string): Promise
 export const PdfCertificateViewer: React.FC<PdfCertificateViewerProps> = ({
   pdfUrl,
   verifiedId,
+  hideControlsBar = false,
 }) => {
   const normalizedUrl = normalizePdfUrl(pdfUrl);
   const iframeSrc = normalizedUrl ? `${normalizedUrl}#view=FitH` : "";
@@ -158,35 +160,37 @@ export const PdfCertificateViewer: React.FC<PdfCertificateViewerProps> = ({
   return (
     <div className="w-full relative flex flex-col items-center">
       {/* Controls Bar */}
-      <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-3 px-1 text-xs sm:text-sm text-white/70">
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-2 h-2 rounded-full bg-cyber-500 animate-pulse"></span>
-          <span className="font-mono text-white/90">ID: {verifiedId}</span>
-        </div>
+      {!hideControlsBar && (
+        <div className="w-full flex flex-wrap items-center justify-between gap-2 pb-3 px-1 text-xs sm:text-sm text-white/70">
+          <div className="flex items-center gap-2">
+            <span className="inline-block w-2 h-2 rounded-full bg-cyber-500 animate-pulse"></span>
+            <span className="font-mono text-white/90">ID: {verifiedId}</span>
+          </div>
 
-        <div className="flex items-center gap-2">
-          <a
-            href={normalizedUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-muted/70 hover:bg-muted text-white/90 text-xs font-medium border border-muted/60 transition-colors"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            <span>Open PDF</span>
-          </a>
-          <button
-            type="button"
-            onClick={() => triggerPdfDownload(normalizedUrl, `${verifiedId}.pdf`)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-cyber-500/20 hover:bg-cyber-500/30 text-cyber-400 text-xs font-medium border border-cyber-500/30 transition-colors"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download PDF</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <a
+              href={normalizedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-muted/70 hover:bg-muted text-white/90 text-xs font-medium border border-muted/60 transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Open PDF</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => triggerPdfDownload(normalizedUrl, `${verifiedId}.pdf`)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-cyber-500/20 hover:bg-cyber-500/30 text-cyber-400 text-xs font-medium border border-cyber-500/30 transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download PDF</span>
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* PDF Viewport Container */}
-      <div className="w-full min-h-[380px] sm:min-h-[520px] md:min-h-[650px] bg-black/90 rounded-lg border border-muted/60 shadow-inner overflow-hidden relative flex items-center justify-center">
+      <div className="w-full h-[70vh] max-h-[70vh] min-h-[360px] bg-[#0d0d0d] rounded-lg border border-[#262626] overflow-hidden relative flex items-center justify-center">
         {/* Loading Spinner State */}
         {loading && !error && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm gap-3">
@@ -233,7 +237,7 @@ export const PdfCertificateViewer: React.FC<PdfCertificateViewerProps> = ({
               title={`Certificate ${verifiedId}`}
               onLoad={handleIframeLoad}
               onError={handleIframeError}
-              className="w-full h-[380px] sm:h-[520px] md:h-[650px] border-0 bg-black/90"
+              className="w-full h-full border-0 bg-[#0d0d0d]"
             />
           )
         )}
